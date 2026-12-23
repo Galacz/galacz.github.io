@@ -4,26 +4,135 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact — Zhe Chen</title>
+  <meta name="description" content="Contact Zhe Chen — open to UX-related internships in product and service design.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
   <header class="site-header">
     <a class="logo" href="index.html">Zhe Chen</a>
     <nav class="site-nav" aria-label="Primary">
       <a href="index.html">Home</a>
       <a href="work.html">Work</a>
       <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
+      <a href="contact.html" class="is-active">Contact</a>
     </nav>
     <p class="header-meta">Portfolio / Nov 2026</p>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
   </header>
+
   <main>
-    <section class="hero">
-      <h1 class="hero-title" style="font-size: clamp(40px, 6vw, 72px);">Coming soon</h1>
-      <p class="hero-lede">This page is under construction.</p>
-      <a class="btn-primary" href="index.html">Back to home</a>
+    <section class="contact">
+      <div class="section-inner contact-grid">
+        <!-- Left column -->
+        <div class="contact-left">
+          <div data-reveal>
+            <h1 class="contact-headline"><a href="mailto:hello@yourname.com">Prefer email? Me too.</a></h1>
+            <p class="contact-sub">For internship opportunities, collaborations,<br>or a conversation about thoughtful design.</p>
+          </div>
+
+          <ul class="contact-links" data-reveal>
+            <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn
+              <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M3 11 11 3M11 3H5M11 3v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            </a></li>
+            <li><a href="downloads/resume.pdf" download>Resume (PDF)
+              <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M3 11 11 3M11 3H5M11 3v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            </a></li>
+          </ul>
+
+          <div class="opportunity-card" data-reveal>
+            <p class="opp-status"><span class="status-dot status-dot--sm"></span>Open to UX Internships</p>
+            <h2 class="opp-title">Product &amp; service design</h2>
+            <p class="opp-body">Master's student<br>University of Toronto</p>
+          </div>
+        </div>
+
+        <!-- Right column: form -->
+        <div class="contact-form-card" data-reveal>
+          <h2 class="form-title">Leave a little note.</h2>
+          <p class="form-sub">Tell me a bit about yourself and what you have in mind.</p>
+
+          <form id="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="cf-name">Name <span aria-hidden="true">*</span></label>
+                <input id="cf-name" name="name" type="text" placeholder="Your name" required autocomplete="name">
+              </div>
+              <div class="form-field">
+                <label for="cf-email">Email <span aria-hidden="true">*</span></label>
+                <input id="cf-email" name="email" type="email" placeholder="you@example.com" required autocomplete="email">
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="cf-subject">Subject</label>
+              <input id="cf-subject" name="subject" type="text" placeholder="What would you like to talk about?">
+            </div>
+            <div class="form-field">
+              <label for="cf-message">Message <span aria-hidden="true">*</span></label>
+              <textarea id="cf-message" name="message" rows="7" placeholder="A little context goes a long way..." required></textarea>
+            </div>
+            <div class="form-foot">
+              <p class="form-note">* Required fields</p>
+              <button class="btn-primary" type="submit">Send message
+                <svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true"><path d="M3 11 11 3M11 3H5M11 3v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              </button>
+            </div>
+            <p class="form-status" id="cf-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Fortune CTA ============ -->
+    <section class="cta cta--fortune">
+      <div class="section-inner fortune-grid">
+        <div class="fortune-left" data-reveal>
+          <p class="cta-kicker">Need a sign?</p>
+          <h2 class="cta-title">Draw today's<br>design fortune.</h2>
+          <div class="fortune-actions">
+            <button class="btn-primary" id="fortune-btn" type="button">Draw a fortune
+              <svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true"><path d="M7 1.5v11M1.5 7h11" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+            </button>
+            <a class="fortune-mail" href="mailto:hello@yourname.com">…or just say hello →</a>
+          </div>
+          <p class="fortune-count" id="fortune-count"></p>
+        </div>
+
+        <div class="fortune-card" id="fortune-card" aria-live="polite">
+          <p class="fortune-id" id="fortune-id">No. —</p>
+          <p class="fortune-text" id="fortune-text">Your fortune awaits.<br>Pull one when you're stuck,<br>curious, or feeling superstitious.</p>
+          <div class="fortune-meta">
+            <p class="fortune-do"><span>Do</span> <i id="fortune-do">—</i></p>
+            <p class="fortune-avoid"><span>Avoid</span> <i id="fortune-avoid">—</i></p>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="section-inner footer-inner">
+      <p>© 2026 Zhe Chen</p>
+      <div class="footer-social">
+        <a class="social-link" href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+          LinkedIn
+        </a>
+        <a class="social-link" href="https://github.com/Galacz" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2 0-.4-.5-1.7.2-3.5 0 0 1.1-.4 3.6 1.3a12.5 12.5 0 0 1 6.5 0c2.5-1.7 3.6-1.3 3.6-1.3.7 1.8.2 3.1.1 3.5.8.8 1.2 1.9 1.2 3.2 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/contact.js"></script>
+  <script src="js/fortune.js"></script>
 </body>
 </html>

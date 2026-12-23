@@ -4,26 +4,268 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About — Zhe Chen</title>
+  <meta name="description" content="About Zhe Chen — UX master's student at the University of Toronto. Experience, education, skills and the human side.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
   <header class="site-header">
     <a class="logo" href="index.html">Zhe Chen</a>
     <nav class="site-nav" aria-label="Primary">
       <a href="index.html">Home</a>
       <a href="work.html">Work</a>
-      <a href="about.html">About</a>
+      <a href="about.html" class="is-active">About</a>
       <a href="contact.html">Contact</a>
     </nav>
     <p class="header-meta">Portfolio / Nov 2026</p>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
   </header>
+
   <main>
-    <section class="hero">
-      <h1 class="hero-title" style="font-size: clamp(40px, 6vw, 72px);">Coming soon</h1>
-      <p class="hero-lede">This page is under construction.</p>
-      <a class="btn-primary" href="index.html">Back to home</a>
+    <!-- ============ About hero ============ -->
+    <section class="about-hero">
+      <div class="section-inner work-hero-grid">
+        <div class="work-hero-left" data-reveal>
+          <p class="section-label"><span class="label-dot"></span>A Little More About Me</p>
+          <h1 class="work-title about-h1">About</h1>
+          <p class="about-name">Zhe Chen</p>
+        </div>
+        <div class="work-hero-right" data-reveal>
+          <h2 class="work-intro">Curious by nature.<br>Intentional by design.</h2>
+          <p class="work-intro-body">A University of Toronto master's student exploring how research, systems, and thoughtful craft can shape better digital experiences.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Philosophy card ============ -->
+    <section class="section-inner">
+      <div class="philosophy" data-reveal>
+        <div class="philosophy-main">
+          <p class="philosophy-kicker">Research&nbsp;/&nbsp;Systems&nbsp;/&nbsp;Craft</p>
+          <h2 class="philosophy-title">Good design starts with<br>a better question.</h2>
+          <p class="philosophy-sub">Human needs first. Digital possibilities next.</p>
+        </div>
+        <p class="philosophy-index">01 — About</p>
+      </div>
+    </section>
+
+    <!-- ============ On this page nav ============ -->
+    <nav class="page-nav" aria-label="On this page">
+      <div class="section-inner page-nav-inner">
+        <p class="page-nav-label">On This Page</p>
+        <a href="#experience">Experience <span aria-hidden="true">↓</span></a>
+        <a href="#education">Education <span aria-hidden="true">↓</span></a>
+        <a href="#skills">Skills <span aria-hidden="true">↓</span></a>
+        <a href="#beyond">Beyond design <span aria-hidden="true">↓</span></a>
+      </div>
+    </nav>
+
+    <!-- ============ Experience ============ -->
+    <section class="about-section" id="experience">
+      <div class="section-inner">
+        <div class="about-section-head" data-reveal>
+          <h2 class="section-title">Experience &amp; milestones</h2>
+          <p class="section-side-label">01 / My Journey</p>
+        </div>
+
+        <div class="exp-grid">
+          <ol class="timeline">
+            <li class="tl-item is-current" data-reveal>
+              <div class="tl-year"><strong>2026</strong><span>Present</span></div>
+              <div class="tl-body">
+                <h3 class="tl-title">Master's studies</h3>
+                <p class="tl-org">University of Toronto</p>
+                <p class="tl-desc">Exploring the relationship between human needs and digital experiences. Seeking a UX-related internship in product or service design.</p>
+                <span class="tl-tag tl-tag--yellow">Education / UX</span>
+              </div>
+            </li>
+            <li class="tl-item" data-reveal>
+              <div class="tl-year"><strong>20XX</strong><span>Add Year</span></div>
+              <div class="tl-body">
+                <h3 class="tl-title">Your latest experience</h3>
+                <p class="tl-org">Role / organization</p>
+                <p class="tl-desc">Add a recent role, internship, or project here. Describe the challenge, your contribution, and what you learned.</p>
+                <span class="tl-tag">Experience to add</span>
+              </div>
+            </li>
+            <li class="tl-item" data-reveal>
+              <div class="tl-year"><strong>20XX</strong><span>Add Year</span></div>
+              <div class="tl-body">
+                <h3 class="tl-title">An earlier milestone</h3>
+                <p class="tl-org">Role / organization</p>
+                <p class="tl-desc">Add an earlier experience here. Keep the focus on your responsibilities, design decisions, and growth.</p>
+                <span class="tl-tag">Experience to add</span>
+              </div>
+            </li>
+          </ol>
+
+          <aside class="resume-aside">
+            <div class="resume-card" data-reveal>
+              <p class="resume-kicker">The Short Version</p>
+              <h3 class="resume-title">Resume (PDF)</h3>
+              <div class="resume-preview" aria-hidden="true">
+                <p class="rp-name">Zhe Chen</p>
+                <p class="rp-role">UX / Product design</p>
+                <i></i><i></i><i style="width:72%"></i>
+              </div>
+              <a class="btn-primary resume-btn" href="downloads/resume.pdf" download>Download resume
+                <svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true"><path d="M7 2v8M3.5 7 7 10.5 10.5 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              </a>
+              <p class="resume-note">PDF link to be added</p>
+            </div>
+            <p class="resume-hint" data-reveal>Timeline entries marked 20XX are placeholders for your experience.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Education ============ -->
+    <section class="about-band" id="education">
+      <div class="section-inner">
+        <div class="about-section-head" data-reveal>
+          <h2 class="section-title">Education</h2>
+          <p class="section-side-label">02 / Always Learning</p>
+        </div>
+        <div class="edu-grid">
+          <article class="edu-card" data-reveal>
+            <p class="edu-period">2026 — Present</p>
+            <h3 class="edu-title">Master's studies</h3>
+            <p class="edu-org">University of Toronto</p>
+            <p class="edu-desc">Currently studying at the University of Toronto. Program and concentration to be added.</p>
+          </article>
+          <article class="edu-card" data-reveal>
+            <p class="edu-period">Graduation Year to Add</p>
+            <h3 class="edu-title">Bachelor of Art</h3>
+            <p class="edu-org">University of Toronto</p>
+            <p class="edu-desc">Undergraduate studies at the University of Toronto. Program and academic highlights to be added.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Beyond the screen ============ -->
+    <section class="about-band about-band--cont" id="beyond">
+      <div class="section-inner">
+        <div class="about-section-head" data-reveal>
+          <h2 class="section-title">Beyond the screen</h2>
+          <p class="section-side-label">03 / The Human Side</p>
+        </div>
+        <p class="beyond-sub" data-reveal>A few things that keep curiosity alive.</p>
+        <div class="beyond-grid">
+          <article class="beyond-card" data-reveal>
+            <p class="beyond-num">01</p>
+            <h3 class="beyond-title">Photography</h3>
+            <p class="beyond-desc">Finding a different perspective in everyday details.</p>
+          </article>
+          <article class="beyond-card" data-reveal>
+            <p class="beyond-num">02</p>
+            <h3 class="beyond-title">Exploring places</h3>
+            <p class="beyond-desc">New streets, small discoveries, and time to look around.</p>
+          </article>
+          <article class="beyond-card" data-reveal>
+            <p class="beyond-num">03</p>
+            <h3 class="beyond-title">Reading &amp; ideas</h3>
+            <p class="beyond-desc">Following a question, collecting connections, staying curious.</p>
+          </article>
+        </div>
+        <p class="beyond-note">Sample interests — replace with your own</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Skills ============ -->
+    <section class="about-band about-band--skills" id="skills">
+      <div class="section-inner">
+        <div class="about-section-head" data-reveal>
+          <h2 class="section-title">Skills &amp; toolkit</h2>
+          <p class="section-side-label">03 / How I Work</p>
+        </div>
+        <div class="skills-head-row" data-reveal>
+          <p class="skills-sub">From understanding a problem to crafting the details.</p>
+          <p class="beyond-note">Suggested toolset — edit to match your practice</p>
+        </div>
+        <div class="tools-grid">
+          <article class="tool-card" data-reveal>
+            <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8.4 24a4.2 4.2 0 1 0 0-8.4h4.2v4.2A4.2 4.2 0 0 1 8.4 24z" fill="#0acf83"/>
+              <path d="M12.6 15.6V24a4.2 4.2 0 1 1 0-8.4h-4.2z" fill="#a259ff"/>
+              <path d="M12.6 2.4v8.4h4.2a4.2 4.2 0 1 0 0-8.4h-4.2z" fill="#ff7262"/>
+              <path d="M8.4 10.8a4.2 4.2 0 1 1 0-8.4h4.2v8.4H8.4z" fill="#f24e1e"/>
+              <path d="M2.4 15.6A4.2 4.2 0 1 1 6.6 11.4h1.8v4.2H6.6a4.2 4.2 0 0 1-4.2 0z" fill="#1abcfe"/>
+            </svg>
+            <h3 class="tool-name">Figma</h3>
+            <p class="tool-cat">Interface design</p>
+            <p class="tool-desc">Components, auto layout,<br>and interactive prototypes.</p>
+          </article>
+          <article class="tool-card" data-reveal>
+            <span class="tool-badge tool-badge--ps">Ps</span>
+            <h3 class="tool-name">Photoshop</h3>
+            <p class="tool-cat">Image making</p>
+            <p class="tool-desc">Image editing, retouching,<br>and visual composition.</p>
+          </article>
+          <article class="tool-card" data-reveal>
+            <span class="tool-badge tool-badge--ai">Ai</span>
+            <h3 class="tool-name">Illustrator</h3>
+            <p class="tool-cat">Vector design</p>
+            <p class="tool-desc">Scalable graphics, icons,<br>and visual assets.</p>
+          </article>
+          <article class="tool-card" data-reveal>
+            <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect width="24" height="24" rx="5" fill="#0d0d0d"/>
+              <path d="M6 18V6h12l-6 6h-3v3l-3 3zM6 18l6-6h3v6H6z" fill="#fff"/>
+            </svg>
+            <h3 class="tool-name">Framer</h3>
+            <p class="tool-cat">Web experiences</p>
+            <p class="tool-desc">Responsive layouts<br>and website prototyping.</p>
+          </article>
+        </div>
+        <ul class="pill-row" data-reveal>
+          <li>UX research</li>
+          <li>Product strategy</li>
+          <li>Interaction design</li>
+          <li>Design systems</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta cta--split">
+      <div class="section-inner cta-split-grid">
+        <div data-reveal>
+          <p class="cta-kicker">What's next?</p>
+          <h2 class="cta-title">Let's make something<br>meaningful.</h2>
+        </div>
+        <div class="cta-side" data-reveal>
+          <p>Have a challenge in mind?<br>I'd love to hear about it.</p>
+          <a class="btn-primary" href="contact.html">Get in touch
+            <svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true"><path d="M3 11 11 3M11 3H5M11 3v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </a>
+        </div>
+      </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="section-inner footer-inner">
+      <p>© 2026 Zhe Chen</p>
+      <div class="footer-social">
+        <a class="social-link" href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+          LinkedIn
+        </a>
+        <a class="social-link" href="https://github.com/Galacz" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2 0-.4-.5-1.7.2-3.5 0 0 1.1-.4 3.6 1.3a12.5 12.5 0 0 1 6.5 0c2.5-1.7 3.6-1.3 3.6-1.3.7 1.8.2 3.1.1 3.5.8.8 1.2 1.9 1.2 3.2 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
 </body>
 </html>
