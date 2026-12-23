@@ -1,1 +1,0 @@
-# galacz.github.io

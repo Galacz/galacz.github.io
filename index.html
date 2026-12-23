@@ -9,18 +9,28 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Gate the chaos intro: play once per session, respect reduced motion.
+    if (
+      !sessionStorage.getItem("intro-played") &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      document.documentElement.classList.add("js-intro");
+      sessionStorage.setItem("intro-played", "1");
+    }
+  </script>
 </head>
 <body>
 
   <header class="site-header">
-    <a class="logo" href="index.html">Zhe Chen</a>
+    <a class="logo" href="index.html" data-chaos>Zhe Chen</a>
     <nav class="site-nav" aria-label="Primary">
-      <a href="index.html" class="is-active">Home</a>
-      <a href="work.html">Work</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
+      <a href="index.html" class="is-active" data-chaos>Home</a>
+      <a href="work.html" data-chaos>Work</a>
+      <a href="about.html" data-chaos>About</a>
+      <a href="contact.html" data-chaos>Contact</a>
     </nav>
-    <p class="header-meta">Portfolio / Nov 2026</p>
+    <p class="header-meta" data-chaos>Portfolio / Nov 2026</p>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
       <span></span><span></span>
     </button>
@@ -28,7 +38,7 @@
 
   <main>
     <section class="hero">
-      <div class="hero-status">
+      <div class="hero-status" data-chaos>
         <span class="status-dot" aria-hidden="true"></span>
         <p>
           Master Students in University of Toronto (2026 – Present)<br>
@@ -37,28 +47,152 @@
       </div>
 
       <h1 class="hero-title">
-        <span class="line">Thoughtful</span>
-        <span class="line">Meaningful</span>
+        <span class="line" data-chaos data-scramble>Thoughtful</span>
+        <span class="line" data-chaos data-scramble>Meaningful</span>
       </h1>
 
-      <p class="hero-lede">
+      <p class="hero-lede" data-chaos>
         I turn complex problems into clear, intuitive digital experiences —
         with curiosity, care, and a systems mindset.
       </p>
 
       <div class="hero-bottom">
-        <a class="btn-primary" href="work.html">Explore my work</a>
-        <p class="hero-caption">
+        <a class="btn-primary" href="work.html" data-chaos>Explore my work</a>
+        <p class="hero-caption" data-chaos>
           Master Students in University of Toronto (UofT)&nbsp;|&nbsp;Available to Find UX-related Internship Job
         </p>
-        <div class="hero-tags">
+        <div class="hero-tags" data-chaos>
           <p class="tag-label">UX Strategy&nbsp;/&nbsp;UI Design</p>
           <p class="tag-line">Less friction. More possibility.</p>
         </div>
       </div>
     </section>
+
+    <!-- ============ Selected Work ============ -->
+    <section class="work" id="work">
+      <div class="section-inner">
+        <div class="section-head" data-reveal>
+          <p class="section-label">Recent Projects</p>
+          <h2 class="section-title">Selected Work</h2>
+        </div>
+
+        <div class="work-grid">
+          <!-- Tally -->
+          <article class="work-item" data-reveal>
+            <div class="work-thumb work-thumb--tally">
+              <div class="thumb-copy">
+                <p class="thumb-kicker">Tally</p>
+                <h3 class="thumb-title">Small steps.<br>Better habits.</h3>
+                <p class="thumb-sub">A calmer relationship<br>with your money.</p>
+              </div>
+              <div class="phone" aria-hidden="true">
+                <p class="phone-time">9:41</p>
+                <p class="phone-greet">Good morning, Alex</p>
+                <h4 class="phone-head">Your money,<br>in a good place.</h4>
+                <div class="phone-balance">
+                  <p>Total balance</p>
+                  <strong>$4,250.00</strong>
+                </div>
+                <p class="phone-label">Your goals</p>
+                <div class="phone-goal">
+                  <p>A little adventure</p>
+                  <div class="phone-bar"><i></i></div>
+                </div>
+                <div class="phone-goal">
+                  <p>Emergency fund</p>
+                  <div class="phone-bar"><i style="width:70%"></i></div>
+                </div>
+              </div>
+            </div>
+            <div class="work-info">
+              <h3 class="work-name">Tally — Everyday financial wellbeing</h3>
+              <p class="work-meta">UX research&nbsp;&nbsp;·&nbsp;&nbsp;Mobile app&nbsp;&nbsp;·&nbsp;&nbsp;Concept</p>
+              <a class="work-link" href="work.html">View project
+                <svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><path d="M3 11 11 3M11 3H5M11 3v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Fieldnotes -->
+          <article class="work-item" data-reveal>
+            <div class="work-thumb work-thumb--fieldnotes">
+              <p class="thumb-kicker thumb-kicker--on-green">Fieldnotes</p>
+              <div class="browser" aria-hidden="true">
+                <div class="browser-main">
+                  <div class="browser-top">
+                    <p class="browser-brand">fieldnotes</p>
+                    <p class="browser-nav">Places&nbsp;&nbsp;Journal&nbsp;&nbsp;About</p>
+                  </div>
+                  <h4 class="browser-head">Go somewhere<br>that stays with you.</h4>
+                  <p class="browser-sub">Slow travel. Lasting perspective.</p>
+                  <p class="browser-btn">Explore places ↗</p>
+                </div>
+                <div class="browser-side">
+                  <p class="side-kicker">The Slow Guide</p>
+                  <p class="side-head">Less rush.<br>More wonder.</p>
+                  <hr>
+                  <p class="side-foot">Discover the quieter side.</p>
+                </div>
+              </div>
+            </div>
+            <div class="work-info">
+              <h3 class="work-name">Fieldnotes — Room to explore</h3>
+              <p class="work-meta">Experience design&nbsp;&nbsp;·&nbsp;&nbsp;Editorial web&nbsp;&nbsp;·&nbsp;&nbsp;Concept</p>
+              <a class="work-link" href="work.html">View project
+                <svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><path d="M3 11 11 3M11 3H5M11 3v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ About teaser ============ -->
+    <section class="about-teaser" id="about">
+      <div class="section-inner about-grid">
+        <div class="about-left" data-reveal>
+          <p class="section-label">A Little About Me</p>
+          <h2 class="about-title">Curious by nature.<br>Intentional by design.</h2>
+          <a class="btn-primary" href="about.html">To Know More About Me</a>
+        </div>
+        <div class="about-right" data-reveal>
+          <p class="about-lead">I'm a product designer drawn to the space between human needs and digital possibilities.</p>
+          <p class="about-body">My approach combines research, clear systems, and considered craft. I enjoy untangling complex journeys and shaping products that feel simple, useful, and unmistakably human.</p>
+          <ul class="about-tags">
+            <li>UX research</li>
+            <li>Product strategy</li>
+            <li>Interaction design</li>
+            <li>Design systems</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta">
+      <div class="section-inner">
+        <p class="cta-kicker" data-reveal>Have something in mind? <a href="contact.html">View More</a></p>
+        <div class="cta-row" data-reveal>
+          <h2 class="cta-title">Let's make something<br>meaningful.</h2>
+          <svg class="cta-arrow" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 50 50 14M50 14H24M50 14v26" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+        </div>
+        <div class="cta-links" data-reveal>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="downloads/resume.pdf" download>Resume (PDF)</a>
+        </div>
+      </div>
+    </section>
   </main>
 
+  <footer class="site-footer">
+    <p>© 2026 Zhe Chen</p>
+    <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn
+      <svg viewBox="0 0 14 14" width="11" height="11" aria-hidden="true"><path d="M3 11 11 3M11 3H5M11 3v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    </a>
+    <p>Designed with intention.</p>
+  </footer>
+
   <script src="js/main.js"></script>
+  <script src="js/intro.js"></script>
 </body>
 </html>
