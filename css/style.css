@@ -1,8 +1,3 @@
-/* ============================================================
-   Zhe Chen — Portfolio
-   Shared stylesheet
-   ============================================================ */
-
 :root {
   --bg: #edf4f6;
   --ink: #0d3b46;
@@ -103,7 +98,7 @@ a { color: inherit; text-decoration: none; }
 .hero {
   max-width: var(--container);
   margin: 0 auto;
-  padding: clamp(40px, 8vh, 96px) var(--gutter) clamp(48px, 8vh, 96px);
+  padding: clamp(28px, 5.5vh, 64px) var(--gutter) clamp(34px, 5.5vh, 64px);
   width: 100%;
 }
 
@@ -330,10 +325,7 @@ a { color: inherit; text-decoration: none; }
   .nav-toggle[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
 }
 
-/* ============================================================
-   Lower homepage sections
-   ============================================================ */
-
+/* Lower homepage sections */
 .section-inner {
   max-width: var(--container);
   margin: 0 auto;
@@ -361,7 +353,7 @@ a { color: inherit; text-decoration: none; }
 /* ---------- Selected Work ---------- */
 .work {
   border-top: 1px solid rgba(13, 59, 70, 0.12);
-  padding: clamp(48px, 8vh, 88px) 0 clamp(56px, 9vh, 104px);
+  padding: clamp(36px, 5.5vh, 60px) 0 clamp(40px, 6vh, 72px);
 }
 
 .work-grid {
@@ -536,7 +528,7 @@ a { color: inherit; text-decoration: none; }
 /* ---------- About teaser ---------- */
 .about-teaser {
   background: #dce8ec;
-  padding: clamp(56px, 10vh, 110px) 0;
+  padding: clamp(40px, 6.5vh, 76px) 0;
 }
 
 .about-grid {
@@ -592,7 +584,7 @@ a { color: inherit; text-decoration: none; }
 .cta {
   background: var(--ink);
   color: #fff;
-  padding: clamp(56px, 10vh, 110px) 0 clamp(48px, 8vh, 88px);
+  padding: clamp(40px, 6.5vh, 76px) 0 clamp(34px, 5.5vh, 64px);
 }
 
 .cta-kicker {
@@ -656,30 +648,44 @@ a { color: inherit; text-decoration: none; }
   border-bottom-color: transparent;
 }
 
-/* ---------- Footer ---------- */
+/* ---------- Footer (dark, matches CTA) ---------- */
 .site-footer {
-  background: var(--bg);
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: 26px var(--gutter);
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  font-size: 13px;
-  color: var(--muted);
+  background: var(--ink);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.55);
+  padding: 24px 0;
+  font-size: 13.5px;
 }
 
-.site-footer p:last-child { justify-self: end; }
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
 
-.site-footer a {
-  justify-self: center;
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.social-link {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  color: var(--muted);
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+  transition: color 0.2s ease;
 }
 
-.site-footer a:hover { color: var(--ink); }
+.social-link svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+
+.social-link:hover { color: #2fe6a7; }
 
 /* ---------- Scroll reveal ---------- */
 [data-reveal] {
@@ -701,4 +707,378 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 900px) {
   .work-grid { grid-template-columns: 1fr; }
   .about-grid { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   Work page
+   ============================================================ */
+
+.label-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  margin-right: 8px;
+  vertical-align: 1px;
+}
+
+.work-hero {
+  padding: clamp(28px, 5vh, 56px) 0 clamp(22px, 3.5vh, 36px);
+}
+
+.work-hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+
+.work-title {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 8.5vw, 110px);
+  font-weight: 600;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.work-title-rule {
+  border: none;
+  border-top: 3px solid var(--ink);
+  margin: clamp(10px, 1.5vh, 18px) 0 clamp(14px, 2vh, 22px);
+  max-width: 560px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+}
+
+.work-title-rule.is-visible { transform: scaleX(1); }
+
+.work-sub {
+  font-size: clamp(15px, 1.6vw, 19px);
+  color: var(--ink-soft);
+}
+
+.work-intro {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.3vw, 28px);
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 16px;
+}
+
+.work-hero-right { padding-top: 26px; }
+
+.work-intro-body {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 420px;
+}
+
+/* --- Meta bar --- */
+.work-list {
+  padding-bottom: clamp(32px, 5vh, 64px);
+}
+
+.work-meta-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  border-top: 1px solid rgba(13, 59, 70, 0.18);
+  padding: 14px 0 clamp(20px, 3.5vh, 40px);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.work-cats { text-transform: none; letter-spacing: 0.02em; }
+
+/* --- Project entries --- */
+.project { margin-bottom: clamp(40px, 6.5vh, 84px); }
+
+.project + .project {
+  border-top: 2px dashed rgba(13, 59, 70, 0.3);
+  padding-top: clamp(34px, 5.5vh, 68px);
+}
+
+.project-thumb {
+  aspect-ratio: 16 / 9;
+}
+
+.phone--full {
+  border-radius: 22px;
+  bottom: clamp(-40px, -4vw, -20px);
+  width: clamp(150px, 21vw, 230px);
+  padding: 16px 18px;
+}
+
+.phone--full .phone-time { font-size: 11px; }
+.phone--full .phone-greet { font-size: 11px; margin: 12px 0 6px; }
+.phone--full .phone-head { font-size: clamp(15px, 1.8vw, 24px); margin-bottom: 14px; }
+.phone--full .phone-balance { padding: 12px 14px; margin-bottom: 16px; }
+.phone--full .phone-balance p { font-size: 11px; }
+.phone--full .phone-balance strong { font-size: clamp(17px, 2vw, 26px); }
+.phone--full .phone-label { font-size: 12px; margin-bottom: 10px; }
+.phone--full .phone-goal p { font-size: 11px; }
+.phone--full .phone-bar { height: 7px; }
+
+.project-info {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: clamp(24px, 4vw, 64px);
+  padding-top: clamp(20px, 3.5vh, 40px);
+}
+
+.project-index {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.project-name {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.4vw, 44px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+
+.project-tagline {
+  font-size: clamp(15px, 1.6vw, 19px);
+  color: var(--ink-soft);
+}
+
+.project-desc {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  max-width: 620px;
+  margin-bottom: 18px;
+}
+
+.pill-row {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.pill-row li {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  background: #d9efe4;
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+
+.case-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  border-bottom: 1.5px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease, gap 0.2s ease;
+}
+
+.case-link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  gap: 10px;
+}
+
+/* --- CTA split variant --- */
+.cta--split {
+  padding-top: clamp(64px, 10vh, 120px);
+  padding-bottom: clamp(64px, 10vh, 120px);
+}
+
+.cta-split-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: clamp(32px, 6vw, 80px);
+  align-items: start;
+}
+
+.cta-side {
+  padding-top: clamp(8px, 2vh, 24px);
+  min-width: 220px;
+}
+
+.cta-side p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #fff;
+  margin-bottom: 24px;
+}
+
+.cta-side .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* --- Work page responsive --- */
+@media (max-width: 900px) {
+  .work-hero-grid,
+  .project-info,
+  .cta-split-grid { grid-template-columns: 1fr; }
+
+  .work-meta-bar { flex-direction: column; gap: 8px; }
+}
+
+/* ============================================================
+   Fine-grained responsive tuning
+   ============================================================ */
+
+/* Large / 2K+ displays */
+@media (min-width: 1500px) {
+  :root {
+    --container: 1440px;
+    --gutter: 72px;
+  }
+
+  body { font-size: 17px; }
+
+  .logo { font-size: 27px; }
+  .site-nav a { font-size: 20px; }
+  .header-meta { font-size: 13px; }
+
+  .hero-title { font-size: clamp(96px, 9.5vw, 152px); }
+  .hero-lede { font-size: 22px; max-width: 520px; }
+  .hero-status p { font-size: 15px; }
+  .hero-caption { font-size: 14px; }
+  .tag-label { font-size: 13px; }
+  .tag-line { font-size: 19px; }
+
+  .btn-primary { font-size: 17px; padding: 20px 36px; }
+
+  .section-label { font-size: 13px; }
+  .section-title { font-size: 44px; }
+
+  .work-name { font-size: 21px; }
+  .work-meta { font-size: 14px; }
+  .work-link { font-size: 15px; }
+
+  .work-title { font-size: clamp(110px, 8vw, 150px); }
+  .work-sub { font-size: 21px; }
+  .work-intro { font-size: 30px; }
+  .work-intro-body { font-size: 17px; max-width: 480px; }
+  .work-meta-bar { font-size: 13px; }
+
+  .project-name { font-size: 48px; }
+  .project-tagline { font-size: 21px; }
+  .project-desc { font-size: 17px; max-width: 700px; }
+  .project-index { font-size: 13px; }
+  .pill-row li { font-size: 14px; padding: 8px 17px; }
+  .case-link { font-size: 16.5px; }
+
+  .about-title { font-size: 42px; }
+  .about-lead { font-size: 30px; }
+  .about-body { font-size: 17px; }
+  .about-tags li { font-size: 14.5px; padding: 9px 19px; }
+
+  .cta-title { font-size: clamp(72px, 6vw, 96px); }
+  .cta-kicker { font-size: 13px; }
+  .cta-links a { font-size: 17.5px; }
+  .cta-links .cta-mail { font-size: 22px; }
+  .cta-side p { font-size: 18px; }
+
+  .site-footer { font-size: 14px; }
+
+  /* project mockups scale up */
+  .thumb-title { font-size: 36px; }
+  .thumb-sub { font-size: 15px; }
+  .thumb-kicker { font-size: 12px; }
+  .phone { width: 210px; }
+  .phone--full { width: 252px; padding: 18px 20px; }
+  .phone--full .phone-head { font-size: 26px; }
+  .phone--full .phone-balance strong { font-size: 28px; }
+  .browser-brand { font-size: 17px; }
+  .browser-head { font-size: 27px; }
+  .browser-sub { font-size: 13px; }
+  .browser-btn { font-size: 11px; padding: 9px 15px; }
+  .side-head { font-size: 18px; }
+  .browser-side { width: 170px; }
+}
+
+/* Laptop / small desktop */
+@media (max-width: 1100px) {
+  :root { --gutter: clamp(24px, 4.5vw, 48px); }
+
+  body { font-size: 15px; }
+
+  .hero-title { font-size: clamp(48px, 9.5vw, 96px); }
+  .hero-lede { font-size: clamp(16px, 1.7vw, 18px); }
+
+  .site-nav a { font-size: 16px; }
+  .logo { font-size: 22px; }
+
+  .work-title { font-size: clamp(44px, 7.5vw, 84px); }
+  .project-name { font-size: clamp(24px, 3vw, 36px); }
+  .cta-title { font-size: clamp(36px, 5.8vw, 68px); }
+  .about-title { font-size: clamp(24px, 2.8vw, 32px); }
+  .about-lead { font-size: clamp(18px, 2vw, 24px); }
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .hero-title { font-size: clamp(44px, 9vw, 76px); }
+  .work-title { font-size: clamp(40px, 9vw, 64px); }
+
+  .thumb-copy { max-width: 60%; }
+  .phone { width: clamp(120px, 24vw, 180px); }
+
+  .about-tags li { font-size: 12.5px; padding: 6px 13px; }
+}
+
+/* Phone */
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+
+  .hero { padding-top: 24px; }
+  .hero-title { font-size: clamp(40px, 12vw, 56px); }
+  .hero-lede { font-size: 16px; margin-bottom: 28px; }
+  .hero-caption { display: none; }
+
+  .btn-primary { padding: 15px 26px; font-size: 15px; }
+
+  .work-title { font-size: clamp(40px, 13vw, 56px); }
+  .work-hero-right { padding-top: 0; }
+
+  .project-thumb { aspect-ratio: 4 / 3; }
+  .thumb-copy { max-width: 100%; }
+  .thumb-title { font-size: 22px; margin-top: 14px; }
+
+  .phone,
+  .phone--full {
+    width: 46%;
+    top: auto;
+    bottom: -18px;
+    right: 4%;
+    border-radius: 18px;
+    padding: 10px 12px;
+  }
+  .phone--full .phone-greet,
+  .phone--full .phone-label,
+  .phone-greet { display: none; }
+  .phone--full .phone-goal:nth-child(n+4) { display: none; }
+
+  .browser-side { width: 34%; }
+  .browser-nav { display: none; }
+
+  .cta-title { font-size: clamp(34px, 10vw, 48px); }
+  .cta-links .cta-mail { font-size: 17px; }
+
+  .site-footer { padding-top: 28px; padding-bottom: 28px; }
+  .footer-inner { flex-direction: column; align-items: flex-start; gap: 14px; }
 }
