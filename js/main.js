@@ -80,3 +80,144 @@ if (!introActive) {
     );
   });
 }
+
+// Entry motion: the frosted bar drops in, every nav item slides + scramble-
+// decodes, the hero card scales up while its lines rise, and the identity
+// words fly in around it.
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const GLYPHS = "▚▞░▒▓#%@&*+=/\\<>{}[]|~^§¤∆∑Ω";
+  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  const BACK_OUT = "cubic-bezier(0.34, 1.56, 0.64, 1)";
+  const SETTLE = "cubic-bezier(0.22, 1, 0.36, 1)";
+
+  const decode = (el, delay, decodeDur) => {
+    const finalText = el.textContent;
+    const chars = [...finalText];
+    const startAt = performance.now() + delay;
+    const tick = (now) => {
+      const t = (now - startAt) / decodeDur;
+      if (t < 0) {
+        el.textContent = chars.map((c) => (c === " " ? " " : pick(GLYPHS))).join("");
+        requestAnimationFrame(tick);
+        return;
+      }
+      const locked = Math.floor(t * chars.length);
+      if (locked < chars.length) {
+        el.textContent = chars.map((c, ci) => (c === " " || ci < locked ? c : pick(GLYPHS))).join("");
+        requestAnimationFrame(tick);
+      } else {
+        el.textContent = finalText;
+      }
+    };
+    requestAnimationFrame(tick);
+  };
+
+  const slide = (el, from, delay, dur = 700, easing = BACK_OUT) => {
+    el.animate(
+      [
+        Object.assign({ opacity: 0, filter: "blur(5px)" }, from),
+        { opacity: 1, filter: "blur(0px)", transform: "none" },
+      ],
+      { duration: dur, delay, easing, fill: "backwards" }
+    );
+  };
+
+  const header = document.querySelector(".site-header");
+  if (header) slide(header, { transform: "translateY(-100%)" }, 0, 650, SETTLE);
+
+  const logo = document.querySelector(".logo");
+  if (logo) {
+    slide(logo, { transform: "translateX(-28px)" }, 120);
+    decode(logo, 120, 600);
+  }
+
+  document.querySelectorAll(".site-nav a").forEach((a, i) => {
+    const d = 180 + i * 70;
+    slide(a, { transform: "translateY(18px)" }, d);
+    decode(a, d, 600);
+  });
+
+  const meta = document.querySelector(".header-meta");
+  if (meta) slide(meta, { transform: "translateX(20px)" }, 260);
+
+  const toggle = document.querySelector(".nav-toggle");
+  if (toggle) slide(toggle, { transform: "translateY(-10px)" }, 260);
+
+  const card = document.querySelector(".hero-card");
+  if (card) {
+    slide(card, { transform: "scale(0.94) translateY(14px)" }, 150, 800, SETTLE);
+    document.querySelectorAll(".hero-name-en, .hero-card-lede, .hero-card-line").forEach((el, i) => {
+      const d = 300 + i * 90;
+      slide(el, { transform: "translateY(14px)" }, d);
+      decode(el, d, 600);
+    });
+  }
+
+  document.querySelectorAll("[data-word]").forEach((el, i) => {
+    const delay = 250 + i * 90;
+    const ang = Math.random() * Math.PI * 2;
+    const dist = 140 + Math.random() * 180;
+    const rot = Math.random() * 40 - 20;
+    el.animate(
+      [
+        { transform: `translate(${Math.cos(ang) * dist}px, ${Math.sin(ang) * dist}px) scale(0.6) rotate(${rot}deg)`, opacity: 0, filter: "blur(7px)" },
+        { transform: "none", opacity: 1, filter: "blur(0px)" },
+      ],
+      { duration: 950, delay, easing: BACK_OUT, fill: "backwards" }
+    );
+    decode(el, delay, 700);
+  });
+})();
+
+// CTA code bar: types the snippet char-by-char on view, then "runs" it to
+// reveal the output. Static markup is the no-JS / reduced-motion fallback.
+(() => {
+  const bar = document.querySelector("[data-code-bar]");
+  if (!bar) return;
+  const codeEl = bar.querySelector("[data-code]");
+  const status = bar.querySelector("[data-code-status]");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const run = () => {
+    status.textContent = reduced ? "compiled ✓" : "compiling…";
+    if (reduced) return;
+
+    // Flatten the highlighted markup into a [char, tokenClass] sequence.
+    const seq = [];
+    codeEl.childNodes.forEach((n) => {
+      const cls = n.nodeType === 1 ? n.className : null;
+      for (const ch of n.textContent) seq.push([ch, cls]);
+    });
+    codeEl.textContent = "";
+
+    let i = 0, span = null, spanCls = Symbol();
+    const step = () => {
+      if (i >= seq.length) {
+        status.textContent = "compiled ✓";
+        return;
+      }
+      const [ch, cls] = seq[i++];
+      if (cls !== spanCls) {
+        spanCls = cls;
+        span = document.createElement("span");
+        if (cls) span.className = cls;
+        codeEl.appendChild(span);
+      }
+      span.textContent += ch;
+      setTimeout(step, ch === "\n" ? 110 : 15);
+    };
+    step();
+  };
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { io.disconnect(); run(); }
+      });
+    },
+    { threshold: 0.35 }
+  );
+  io.observe(bar);
+})();

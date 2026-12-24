@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=8">
   <script>
     // Gate the chaos intro: play once per session, respect reduced motion.
     if (
@@ -23,17 +23,19 @@
 <body>
 
   <header class="site-header">
-    <a class="logo" href="index.html" data-chaos>Zhe Chen</a>
-    <nav class="site-nav" aria-label="Primary">
-      <a href="index.html" class="is-active" data-chaos>Home</a>
-      <a href="work.html" data-chaos>Work</a>
-      <a href="about.html" data-chaos>About</a>
-      <a href="contact.html" data-chaos>Contact</a>
-    </nav>
-    <p class="header-meta" data-chaos>Portfolio / Nov 2026</p>
-    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
-      <span></span><span></span>
-    </button>
+    <div class="header-inner">
+      <a class="logo" href="index.html">Zhe Chen</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html" class="is-active">Home</a>
+        <a href="work.html">Work</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <p class="header-meta">Portfolio / Nov 2026</p>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
   </header>
 
   <main>
@@ -42,38 +44,39 @@
         <span class="status-dot" aria-hidden="true"></span>
         <p>
           Master's Students in University of Toronto (2026 – Present)<br>
-          Available to Find UX-related (product, services, etc..) Internship Job
+          Available to Find UX-related (product, services, game, etc..) Internship Job
         </p>
       </div>
 
-      <h1 class="hero-title">
-        <span class="line" data-chaos data-scramble>Thoughtful</span>
-        <span class="line" data-chaos data-scramble>Meaningful</span>
-      </h1>
+      <div class="hero-stage">
+        <span class="hero-word" data-word style="--wx:2%;  --wy:2%;  --ws:1.5rem;">UX / service design</span>
+        <span class="hero-word" data-word style="--wx:64%; --wy:0%;  --ws:2.6rem;">frontend</span>
+        <span class="hero-word" data-word style="--wx:72%; --wy:42%; --ws:1.7rem;">3D game building</span>
+        <span class="hero-word" data-word style="--wx:58%; --wy:84%; --ws:1.5rem;">systems thinker</span>
+        <span class="hero-word" data-word style="--wx:22%; --wy:90%; --ws:2.2rem;">empathetic</span>
+        <span class="hero-word" data-word style="--wx:0%;  --wy:62%; --ws:1.6rem;">curious</span>
+        <span class="hero-word" data-word style="--wx:6%;  --wy:30%; --ws:1.4rem;">visual design</span>
+        <span class="hero-word" data-word style="--wx:36%; --wy:10%; --ws:1.3rem;">prototyping</span>
 
-      <p class="hero-lede" data-chaos>
-        I turn complex problems into clear, intuitive digital experiences —
-        with curiosity, care, and a systems mindset.
-      </p>
-
-      <div class="hero-bottom">
-        <a class="btn-primary" href="work.html" data-chaos>Explore my work</a>
-        <p class="hero-caption" data-chaos>
-          Master Students in University of Toronto (UofT)&nbsp;|&nbsp;Available to Find UX-related Internship Job
-        </p>
-        <div class="hero-tags" data-chaos>
-          <p class="tag-label">UX Strategy&nbsp;/&nbsp;UI Design</p>
-          <p class="tag-line">Less friction. More possibility.</p>
+        <div class="hero-card">
+          <p class="hero-name">
+            <span class="hero-name-en">Zhe Chen</span>
+            <span class="hero-name-zh" aria-hidden="true">陈哲</span>
+          </p>
+          <p class="hero-card-lede">
+            I turn complex problems into clear, intuitive digital experiences.
+          </p>
+          <p class="hero-card-line">Less friction. More possibility.</p>
         </div>
       </div>
     </section>
 
-    <!-- Selected Work -->
+    <!-- Featured Case Study -->
     <section class="work" id="work">
       <div class="section-inner">
         <div class="section-head" data-reveal>
           <p class="section-label">Recent Projects</p>
-          <h2 class="section-title">Selected Work</h2>
+          <h2 class="section-title">Featured Case Study</h2>
         </div>
 
         <div class="work-grid">
@@ -144,6 +147,11 @@
             </div>
           </article>
         </div>
+
+        <div class="work-cta" data-reveal>
+          <a class="btn-primary" href="work.html">Explore my work</a>
+          <p class="tag-label">UX Strategy&nbsp;/&nbsp;UI Design</p>
+        </div>
       </div>
     </section>
 
@@ -176,6 +184,21 @@
           <h2 class="cta-title">Let's make something<br>meaningful.</h2>
           <svg class="cta-arrow" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 50 50 14M50 14H24M50 14v26" fill="none" stroke="currentColor" stroke-width="4"/></svg>
         </div>
+        <div class="code-bar" data-code-bar>
+          <div class="code-bar-head">
+            <span class="code-dot" aria-hidden="true"></span>
+            <span class="code-dot" aria-hidden="true"></span>
+            <span class="code-dot" aria-hidden="true"></span>
+            <span class="code-bar-file">portfolio.ts</span>
+            <span class="code-bar-status" data-code-status></span>
+          </div>
+          <pre class="code-bar-body"><code data-code><span class="tk-c">// portfolio.ts</span>
+<span class="tk-k">const</span> <span class="tk-i">idea</span> = <span class="tk-s">"something in mind?"</span>;
+<span class="tk-k">const</span> <span class="tk-i">craft</span> = [<span class="tk-s">"UX"</span>, <span class="tk-s">"UI"</span>, <span class="tk-s">"frontend"</span>, <span class="tk-s">"3D"</span>];
+<span class="tk-k">const</span> <span class="tk-i">meaning</span> = <span class="tk-f">blend</span>(<span class="tk-i">idea</span>, <span class="tk-i">craft</span>);
+<span class="tk-f">ship</span>(<span class="tk-i">meaning</span>);  <span class="tk-c">// ▶ run</span></code></pre>
+        </div>
+
         <div class="cta-links" data-reveal>
           <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
           <a href="downloads/resume.pdf" download>Resume (PDF)</a>
@@ -200,7 +223,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=2"></script>
+  <script src="js/main.js?v=4"></script>
   <script src="js/intro.js?v=2"></script>
 </body>
 </html>

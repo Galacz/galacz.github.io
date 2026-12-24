@@ -16,7 +16,7 @@
   const CONTENT_STEP = 70;
   const CONTENT_DUR = 950;
 
-  const title = document.querySelector(".hero-title");
+  const title = document.querySelector(".hero-card") || document.querySelector(".hero-stage");
   const targets = [...document.querySelectorAll("[data-chaos]")];
   if (!targets.length) return;
 

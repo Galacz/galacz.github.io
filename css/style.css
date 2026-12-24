@@ -34,6 +34,31 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- Header ---------- */
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  width: 100%;
+  box-shadow: 0 1px 2px rgba(13, 59, 70, 0.06),
+              0 10px 28px -10px rgba(13, 59, 70, 0.24);
+}
+
+/* Frosted full-bleed bar. Kept on ::before (not the header itself) so
+   backdrop-filter does not become the containing block for the fixed
+   mobile nav. Tint is a slightly deeper cool tone derived from --bg
+   toward --ink-soft, so it reads as a distinct band without leaving the
+   palette. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(206, 220, 224, 0.82);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  border-bottom: 1px solid rgba(13, 59, 70, 0.1);
+}
+
+.header-inner {
   max-width: var(--container);
   margin: 0 auto;
   padding: 28px var(--gutter);
@@ -136,18 +161,10 @@ a { color: inherit; text-decoration: none; }
 .hero-title {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(56px, 10.5vw, 128px);
   line-height: 1.02;
   letter-spacing: -0.02em;
   margin-bottom: clamp(28px, 5vh, 56px);
 }
-
-.hero-title .line {
-  display: block;
-  overflow: hidden;
-}
-
-.hero-title .line span { display: inline-block; }
 
 .hero-lede {
   max-width: 420px;
@@ -157,13 +174,99 @@ a { color: inherit; text-decoration: none; }
   margin-bottom: clamp(36px, 6vh, 72px);
 }
 
-/* ---------- Hero bottom row ---------- */
-.hero-bottom {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: clamp(24px, 4vw, 64px);
+.hero-stage {
+  position: relative;
+  min-height: clamp(360px, 52vh, 520px);
+  margin-bottom: clamp(28px, 5vh, 56px);
+  overflow-x: clip;
 }
+
+.hero-word {
+  position: absolute;
+  left: var(--wx);
+  top: var(--wy);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--ws, 1.6rem);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  color: var(--ink);
+  white-space: nowrap;
+  will-change: transform, opacity, filter;
+}
+
+.hero-word:nth-child(even) { color: var(--ink-soft); }
+
+.hero-card {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(400px, 78%);
+  height: fit-content;
+  background: var(--ink);
+  color: var(--bg);
+  padding: clamp(28px, 4vw, 44px) clamp(24px, 3.4vw, 36px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+  box-shadow: 0 24px 60px -24px rgba(13, 59, 70, 0.5);
+}
+
+.hero-name {
+  display: grid;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.hero-name-en,
+.hero-name-zh {
+  grid-area: 1 / 1;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.hero-name-zh { opacity: 0; transform: translateY(8px); }
+
+.hero-name:hover .hero-name-en { opacity: 0; transform: translateY(-8px); }
+.hero-name:hover .hero-name-zh { opacity: 1; transform: none; }
+
+.hero-card-lede {
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(237, 244, 246, 0.82);
+}
+
+.hero-card-line {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(237, 244, 246, 0.6);
+}
+
+@media (max-width: 720px) {
+  .hero-stage { min-height: 400px; }
+  .hero-word { font-size: calc(var(--ws, 1.6rem) * 0.62); }
+  .hero-card { width: min(320px, 86%); }
+}
+
+/* ---------- Hero bottom row ---------- */
+.work-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: clamp(40px, 6vw, 72px);
+  padding-top: 32px;
+  border-top: 1px solid rgba(13, 59, 70, 0.12);
+}
+
+.work-cta .tag-label { margin-bottom: 0; }
 
 .btn-primary {
   display: inline-block;
@@ -183,14 +286,6 @@ a { color: inherit; text-decoration: none; }
   box-shadow: 0 10px 24px rgba(232, 71, 107, 0.28);
 }
 
-.hero-caption {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--muted);
-}
-
-.hero-tags { text-align: left; }
-
 .tag-label {
   font-size: 12px;
   font-weight: 500;
@@ -198,13 +293,6 @@ a { color: inherit; text-decoration: none; }
   text-transform: uppercase;
   color: var(--muted);
   margin-bottom: 6px;
-}
-
-.tag-line {
-  font-family: var(--font-display);
-  font-size: 17px;
-  font-weight: 500;
-  color: var(--ink);
 }
 
 /* ---------- Chaos intro ---------- */
@@ -281,7 +369,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 @media (max-width: 720px) {
-  .site-header { grid-template-columns: 1fr auto; }
+  .header-inner { grid-template-columns: 1fr auto; }
 
   .header-meta { display: none; }
 
@@ -647,6 +735,59 @@ a { color: inherit; text-decoration: none; }
   font-weight: 600;
   border-bottom-color: transparent;
 }
+
+/* ---------- CTA self-typing code bar ---------- */
+.code-bar {
+  width: 100%;
+  margin: clamp(30px, 5vw, 56px) 0 0;
+  background: #0a2f38;
+  border: 1px solid rgba(237, 244, 246, 0.12);
+  border-radius: 14px;
+  overflow: hidden;
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  box-shadow: 0 24px 60px -28px rgba(9, 43, 51, 0.7);
+}
+
+.code-bar-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 16px;
+  border-bottom: 1px solid rgba(237, 244, 246, 0.1);
+}
+
+.code-dot { width: 10px; height: 10px; border-radius: 50%; }
+.code-dot:nth-child(1) { background: var(--accent); }
+.code-dot:nth-child(2) { background: #2fe6a7; }
+.code-dot:nth-child(3) { background: var(--muted); }
+
+.code-bar-file {
+  margin-left: 6px;
+  font-size: 12px;
+  color: rgba(237, 244, 246, 0.55);
+}
+
+.code-bar-status {
+  margin-left: auto;
+  font-size: 12px;
+  color: #2fe6a7;
+  white-space: nowrap;
+}
+
+.code-bar-body {
+  margin: 0;
+  padding: 18px 20px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: rgba(237, 244, 246, 0.92);
+  overflow-x: auto;
+}
+
+.tk-c { color: rgba(237, 244, 246, 0.42); }
+.tk-k { color: #2fe6a7; }
+.tk-s { color: #f4a6b8; }
+.tk-f { color: var(--accent); }
+.tk-i { color: rgba(237, 244, 246, 0.92); }
 
 /* ---------- Footer (dark, matches CTA) ---------- */
 .site-footer {
