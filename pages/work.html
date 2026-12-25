@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=9">
+  <link rel="stylesheet" href="../css/style.css?v=29">
 </head>
 <body>
 
@@ -34,77 +34,278 @@
       <div class="section-inner work-hero-grid">
         <div class="work-hero-left" data-reveal>
           <p class="section-label"><span class="label-dot"></span>Selected Projects</p>
-          <h1 class="work-title">Portfolio (PDF)</h1>
-          <hr class="work-title-rule" data-reveal>
-          <p class="work-sub">From questions to considered solutions.</p>
+          <h1 class="work-title">Works</h1>
         </div>
         <div class="work-hero-right" data-reveal>
-          <h2 class="work-intro">Digital experiences,<br>designed with intention.</h2>
-          <p class="work-intro-body">A collection of concept projects exploring clearer journeys, useful interactions, and the details that make a product feel right.</p>
+          <p class="work-intro-body work-lede-strong">Here, you can see my past projects, covering user research, user experience design (UXD), prototyping, front-end engineering, game design, and more case studies.</p>
+          <p class="work-intro-body">If you’d like to see my previous professional projects in graphic design, game design, services, brand strategy, and other areas, feel free to search this page. I will continue to develop and add more projects in the future.</p>
         </div>
       </div>
     </section>
 
-    <!-- Project list -->
-    <section class="work-list">
+    <!-- Selected works timeline -->
+    <section class="about-section about-section--ruled" id="works">
       <div class="section-inner">
-        <div class="work-meta-bar" data-reveal>
-          <p>Concept Project</p>
-          <p class="work-cats">UX research&nbsp;&nbsp;&nbsp;Product design&nbsp;&nbsp;&nbsp;Web experiences</p>
+        <div class="about-section-head about-section-head--tight" data-reveal>
+          <h2 class="section-title">Experience & Milestones</h2>
         </div>
+        <p class="works-hint" data-reveal>Most recent works. Hover or focus a work to see what happened inside it.</p>
 
-        <!-- 01 Tally -->
-        <article class="project" id="tally">
-          <div class="work-thumb work-thumb--tally project-thumb" data-reveal>
-            <div class="thumb-copy">
-              <p class="thumb-kicker">Tally</p>
-              <h3 class="thumb-title">Small steps.<br>Better habits.</h3>
-              <p class="thumb-sub">A calmer relationship<br>with your money.</p>
+        <!-- Add a work: copy the block below, paste as the last child of the ol, edit the ★ fields.
+             Rail, dot, scroll progress and hover-expand all key off the classes; no CSS/JS edits needed.
+             Newest entry goes first. Tags use the CTA ink badge style with white text; add more spans inside tl-tags as needed.
+             When a work gets its own case page, point the tl-btn href at projects/work-0N.html.
+        <li class="tl-item" data-reveal tabindex="0">
+          <div class="tl-year"><strong>★ 20XX · MM</strong><span>★ duration, e.g. 1 year 2 months</span></div>
+          <div class="tl-body">
+            <h3 class="tl-title">★ Work 06 — title to add</h3>
+            <p class="tl-desc">★ One-line summary: the problem, your move, the outcome.</p>
+            <div class="stage-more">
+              <div class="stage-more-inner">
+                <ul>
+                  <li>★ Research or framing note</li>
+                  <li>★ Key design decision</li>
+                  <li>★ Result or lesson</li>
+                </ul>
+                <a class="tl-btn" href="projects/work-log.html">See Works</a>
+              </div>
             </div>
-            <div class="phone phone--full" aria-hidden="true">
-              <p class="phone-time">9:41</p>
-              <p class="phone-greet">Good morning, Alex</p>
-              <h4 class="phone-head">Your money,<br>in a good place.</h4>
-              <div class="phone-balance">
-                <p>Total balance</p>
-                <strong>$4,250.00</strong>
-              </div>
-              <p class="phone-label">Your goals</p>
-              <div class="phone-goal">
-                <p>A little adventure</p>
-                <div class="phone-bar"><i></i></div>
-              </div>
-              <div class="phone-goal">
-                <p>Emergency fund</p>
-                <div class="phone-bar"><i style="width:70%"></i></div>
-              </div>
-              <div class="phone-goal">
-                <p>New camera</p>
-                <div class="phone-bar"><i style="width:30%"></i></div>
-              </div>
+            <div class="tl-tags">
+              <span class="tl-tag">★ tag text</span>
+              <span class="tl-tag">★ Personal / Group project</span>
             </div>
           </div>
-          <div class="project-info">
-            <div class="project-info-left" data-reveal>
-              <p class="project-index">01 / Concept Project</p>
-              <h3 class="project-name">Tally</h3>
-              <p class="project-tagline">Everyday financial wellbeing</p>
-            </div>
-            <div class="project-info-right" data-reveal>
-              <p class="project-desc">Reimagining everyday money management as a calmer, more approachable experience. A mobile concept centered on clear balances, simple goals, and steady progress.</p>
-              <ul class="pill-row">
-                <li>UX research</li>
-                <li>Mobile app</li>
-                <li>Product design</li>
-              </ul>
-              <a class="case-link" href="work.html#tally">View case study
-                <svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true"><path d="M3 11 11 3M11 3H5M11 3v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-              </a>
-            </div>
-          </div>
-        </article>
+        </li>
+        -->
 
-        <!-- 02 Fieldnotes — removed; add future projects as .project articles here -->
+        <ol class="timeline timeline--works" data-tl-progress>
+          <li class="tl-item is-current" id="tally" data-reveal tabindex="0">
+            <div class="tl-year"><strong>Sept 2026 - Dec 2026</strong><span>4 mos</span></div>
+            <div class="tl-body">
+              <h3 class="tl-title">Group Dining Coordination Application</h3>
+              <p class="tl-desc">Design a mobile app to coordinate available times, restaurant preferences, and event details for gatherings of four or more people.</p>
+              <div class="stage-more">
+                <div class="stage-more-inner">
+                  <ul>
+                    <li>From concept design starting with drafts and user research to mid-fidelity and high-fidelity prototype design, covering the entire user experience design process.</li>
+                    <li>Conduct semi-structured interviews and usability testing to optimize core interaction paths.</li>
+                    <li>Plan gatherings more easily and avoid wasting unnecessary time on coordination and communication.</li>
+                  </ul>
+                  <a class="tl-btn" href="projects/work-log.html">See Works</a>
+                </div>
+              </div>
+              <div class="tl-tags">
+                <span class="tl-tag">UX Research</span>
+                <span class="tl-tag">UX Design</span>
+                <span class="tl-tag">Personal / Group Project (Cross Semesters)</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="tl-item" id="fieldnotes" data-reveal tabindex="0">
+            <div class="tl-year"><strong>Jul 2026 - Aug 2026</strong><span>1 mos</span></div>
+            <div class="tl-body">
+              <h3 class="tl-title">Front-end Development</h3>
+              <p class="tl-desc">A cloud kitchen platform, along with a digital product experience.</p>
+              <div class="stage-more">
+                <div class="stage-more-inner">
+                  <ul>
+                    <li>Research or framing note to add</li>
+                    <li>Key design decision to add</li>
+                    <li>Result or lesson to add</li>
+                  </ul>
+                  <a class="tl-btn" href="projects/work-log.html">See Works</a>
+                </div>
+              </div>
+              <div class="tl-tags">
+                <span class="tl-tag">Product design</span>
+                <span class="tl-tag">UX Design</span>
+                <span class="tl-tag">Group Project (Cross Semesters)</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="tl-item" id="fieldnotes" data-reveal tabindex="0">
+            <div class="tl-year"><strong>Jan 2026 - Apr 2026</strong><span>4 mos</span></div>
+            <div class="tl-body">
+              <h3 class="tl-title">ChefNextDoor</h3>
+              <p class="tl-desc">A cloud kitchen platform, along with a digital product experience.</p>
+              <div class="stage-more">
+                <div class="stage-more-inner">
+                  <ul>
+                    <li>Research or framing note to add</li>
+                    <li>Key design decision to add</li>
+                    <li>Result or lesson to add</li>
+                  </ul>
+                  <a class="tl-btn" href="projects/work-log.html">See Works</a>
+                </div>
+              </div>
+              <div class="tl-tags">
+                <span class="tl-tag">Product design</span>
+                <span class="tl-tag">UX Design</span>
+                <span class="tl-tag">Group Project (Cross Semesters)</span>
+              </div>
+            </div>
+          </li>
+          
+          <li class="tl-item" data-reveal tabindex="0">
+            <div class="tl-year"><strong>Jan 2025 - Apr 2025</strong><span>4 mos</span></div>
+            <div class="tl-body">
+              <h3 class="tl-title">Student Networking App</h3>
+              <p class="tl-desc">One-line summary of the piece: the problem, your move, and the outcome.</p>
+              <div class="stage-more">
+                <div class="stage-more-inner">
+                  <ul>
+                    <li></li>
+                    <li>Key design decision to add</li>
+                    <li>Result or lesson to add</li>
+                  </ul>
+                  <a class="tl-btn" href="projects/work-log.html">See Works</a>
+                </div>
+              </div>
+              <div class="tl-tags">
+                <span class="tl-tag">Visual design</span>
+                <span class="tl-tag">Personal project</span>
+              </div>
+            </div>
+          </li>
+          
+          <li class="tl-item" data-reveal tabindex="0">
+            <div class="tl-year"><strong>Jan 2025 - Apr 2025</strong><span>4 mos</span></div>
+            <div class="tl-body">
+              <h3 class="tl-title">Prosthetic Interaction Design</h3>
+              <p class="tl-desc">One-line summary of the piece: the problem, your move, and the outcome.</p>
+              <div class="stage-more">
+                <div class="stage-more-inner">
+                  <ul>
+                    <li>Research or framing note to add</li>
+                    <li>Key design decision to add</li>
+                    <li>Result or lesson to add</li>
+                  </ul>
+                  <a class="tl-btn" href="projects/work-log.html">See Works</a>
+                </div>
+              </div>
+              <div class="tl-tags">
+                <span class="tl-tag">Brand strategy</span>
+                <span class="tl-tag">Group project</span>
+              </div>
+            </div>
+          </li>
+          
+          <li class="tl-item" data-reveal tabindex="0">
+            <div class="tl-year"><strong>Aug 2024 - Dec 2024</strong><span>4 mos</span></div>
+            <div class="tl-body">
+              <h3 class="tl-title">RPG Game, Obey the Queen (Game Design Project)</h3>
+              <p class="tl-desc">One-line summary of the piece: the problem, your move, and the outcome.</p>
+              <div class="stage-more">
+                <div class="stage-more-inner">
+                  <ul>
+                    <li>Research or framing note to add</li>
+                    <li>Key design decision to add</li>
+                    <li>Result or lesson to add</li>
+                  </ul>
+                  <a class="tl-btn" href="projects/work-log.html">See Works</a>
+                </div>
+              </div>
+              <div class="tl-tags">
+                <span class="tl-tag">Web experience</span>
+                <span class="tl-tag">Personal project</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="tl-item" data-reveal tabindex="0">
+            <div class="tl-year"><strong>Oct 2023 - Dec 2024</strong><span>1 yrs 5 mos</span></div>
+            <div class="tl-body">
+              <h3 class="tl-title">3D Modeling (Environment, Characters, Animation)</h3>
+              <p class="tl-desc">One-line summary of the piece: the problem, your move, and the outcome.</p>
+              <div class="stage-more">
+                <div class="stage-more-inner">
+                  <ul>
+                    <li>Research or framing note to add</li>
+                    <li>Key design decision to add</li>
+                    <li>Result or lesson to add</li>
+                  </ul>
+                  <a class="tl-btn" href="projects/work-log.html">See Works</a>
+                </div>
+              </div>
+              <div class="tl-tags">
+                <span class="tl-tag">Web experience</span>
+                <span class="tl-tag">Personal project</span>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="about-band about-band--skills" id="skills">
+      <div class="section-inner">
+        <div class="about-section-head" data-reveal>
+          <h2 class="section-title">Skills &amp; Toolkit</h2>
+        </div>
+        
+        <div class="skills-cols">
+          <div class="skills-col" data-reveal>
+            <p class="skills-col-label">Design Tools</p>
+            <ul class="skill-list">
+              <li class="skill-row"><img class="skill-img" src="../assets/icons/960px-Figma-logo.svg.png" alt=""><span class="skill-name">Figma</span></li>
+              <li class="skill-row"><img class="skill-img" src="../assets/icons/960px-Adobe_Photoshop_CC_icon.svg.png" alt=""><span class="skill-name">Photoshop</span></li>
+              <li class="skill-row"><img class="skill-img" src="../assets/icons/960px-Adobe_Illustrator_CC_icon.svg.png" alt=""><span class="skill-name">Illustrator</span></li>
+              <li class="skill-row"><img class="skill-img" src="../assets/icons/960px-Adobe_Premiere_Pro_CC_2026_icon.svg.png" alt=""><span class="skill-name">Premiere Pro</span></li>
+              <li class="skill-row"><img class="skill-img" src="../assets/icons/960px-Adobe_InDesign_CC_icon.svg.png" alt=""><span class="skill-name">InDesign</span></li>
+            </ul>
+          </div>
+          <div class="skills-col" data-reveal>
+            <p class="skills-col-label">Game Developments</p>
+            <ul class="skill-list">
+              <li class="skill-row"><img class="skill-img" src="../assets/icons/960px-Blender_logo_no_text.svg.png" alt=""><span class="skill-name">Blender</span></li>
+              <li class="skill-row"><img class="skill-img" src="../assets/icons/Adobe_Substance_3D_Painter.svg" alt=""><span class="skill-name">Substance 3D Painter</span></li>
+              <li class="skill-row"><img class="skill-img" src="../assets/icons/960px-Unreal_Engine_Logo.svg.png" alt=""><span class="skill-name">Unreal Engine 5</span></li>
+            </ul>
+          </div>
+          <div class="skills-col" data-reveal>
+            <p class="skills-col-label">Programming</p>
+            <ul class="skill-list">
+              <li class="skill-row"><img class="skill-img" src="../assets/icons/HTML5_badge.svg" alt=""><span class="skill-name">HTML</span></li>
+              <li class="skill-row"><img class="skill-img" src="../assets/icons/CSS3_shield.svg" alt=""><span class="skill-name">CSS</span></li>
+              <li class="skill-row"><img class="skill-img" src="../assets/icons/960px-Javascript-shield.svg.png" alt=""><span class="skill-name">JavaScript</span></li>
+              <li class="skill-row"><img class="skill-img" src="../assets/icons/960px-Python-logo-notext.svg.png" alt=""><span class="skill-name">Python</span></li>
+              <li class="skill-row"><img class="skill-img" src="../assets/icons/960px-Octicons-mark-github.svg.png" alt=""><span class="skill-name">GitHub</span></li>
+              <li class="skill-row"><img class="skill-img" src="../assets/icons/qoder_vibe_coding.svg" alt=""><span class="skill-name">Vibe Coding</span></li>
+            </ul>
+          </div>
+          <div class="skills-col" data-reveal>
+            <p class="skills-col-label">Expertise</p>
+            <ul class="skill-list">
+              <li class="skill-row">
+                <svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h7M7 16h4"/></svg>
+                <span class="skill-name">User Interface Design</span>
+              </li>
+              <li class="skill-row">
+                <svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><rect x="12.5" y="12.5" width="8" height="8" rx="1.5"/></svg>
+                <span class="skill-name">Visual Design</span>
+              </li>
+              <li class="skill-row">
+                <svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l5.5 5.5M7.5 10.5h5M7.5 7.5h3"/></svg>
+                <span class="skill-name">User Research &amp; Analysis</span>
+              </li>
+              <li class="skill-row">
+                <svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 1 4.2 10.3c-.8.8-1.2 1.7-1.2 2.7H9c0-1-.4-1.9-1.2-2.7A6 6 0 0 1 12 3z"/><path d="M9.5 19h5M10.5 21.5h3"/></svg>
+                <span class="skill-name">Exploratory Ideation</span>
+              </li>
+              <li class="skill-row">
+                <svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 4l18 16M21 4L3 20"/></svg>
+                <span class="skill-name">Wireframe</span>
+              </li>
+              <li class="skill-row">
+                <svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="7" height="12" rx="1.5"/><rect x="14.5" y="6" width="7" height="12" rx="1.5"/><path d="M9.5 12h5m-2-2 2 2-2 2"/></svg>
+                <span class="skill-name">Prototyping</span>
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -142,6 +343,6 @@
     </div>
   </footer>
 
-  <script src="../js/main.js?v=5"></script>
+  <script src="../js/main.js?v=13"></script>
 </body>
 </html>

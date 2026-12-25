@@ -241,3 +241,27 @@ if (!introActive) {
   );
   io.observe(bar);
 })();
+
+// Works timeline: continuous scroll-progress fill along the rail; nodes fill
+// in once the fill tip passes them.
+(() => {
+  const tl = document.querySelector("[data-tl-progress]");
+  if (!tl) return;
+  const items = Array.from(tl.children);
+  if (!items.length) return;
+  const update = () => {
+    const rect = tl.getBoundingClientRect();
+    const vh = window.innerHeight > 0 ? window.innerHeight : 800;
+    const center = vh * 0.5;
+    const start = items[0].offsetTop + 13;
+    const end = items[items.length - 1].offsetTop + 13;
+    const filled = Math.min(Math.max(center - rect.top - start, 0), end - start);
+    tl.style.setProperty("--tl-fill", `${filled}px`);
+    items.forEach((li) =>
+      li.classList.toggle("is-passed", rect.top + li.offsetTop + 13 <= center)
+    );
+  };
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+})();
