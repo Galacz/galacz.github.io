@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=9">
   <script>
     // Gate the chaos intro: play once per session, respect reduced motion.
     if (
@@ -27,9 +27,9 @@
       <a class="logo" href="index.html">Zhe Chen</a>
       <nav class="site-nav" aria-label="Primary">
         <a href="index.html" class="is-active">Home</a>
-        <a href="work.html">Work</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
+        <a href="pages/work.html">Work</a>
+        <a href="pages/about.html">About</a>
+        <a href="pages/contact.html">Contact</a>
       </nav>
       <p class="header-meta">Portfolio / Nov 2026</p>
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
@@ -110,7 +110,7 @@
             <div class="work-info">
               <h3 class="work-name">Tally — Everyday financial wellbeing</h3>
               <p class="work-meta">UX research&nbsp;&nbsp;·&nbsp;&nbsp;Mobile app&nbsp;&nbsp;·&nbsp;&nbsp;Concept</p>
-              <a class="work-link" href="work.html#tally">View project
+              <a class="work-link" href="pages/work.html#tally">View project
                 <svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><path d="M3 11 11 3M11 3H5M11 3v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
               </a>
             </div>
@@ -141,7 +141,7 @@
             <div class="work-info">
               <h3 class="work-name">Fieldnotes — Room to explore</h3>
               <p class="work-meta">Experience design&nbsp;&nbsp;·&nbsp;&nbsp;Editorial web&nbsp;&nbsp;·&nbsp;&nbsp;Concept</p>
-              <a class="work-link" href="work.html#fieldnotes">View project
+              <a class="work-link" href="pages/work.html#fieldnotes">View project
                 <svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><path d="M3 11 11 3M11 3H5M11 3v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
               </a>
             </div>
@@ -149,7 +149,7 @@
         </div>
 
         <div class="work-cta" data-reveal>
-          <a class="btn-primary" href="work.html">Explore my work</a>
+          <a class="btn-primary" href="pages/work.html">Explore my work</a>
           <p class="tag-label">UX Strategy&nbsp;/&nbsp;UI Design</p>
         </div>
       </div>
@@ -161,7 +161,7 @@
         <div class="about-left" data-reveal>
           <p class="section-label">A Little About Me</p>
           <h2 class="about-title">Curious by nature.<br>Intentional by design.</h2>
-          <a class="btn-primary" href="about.html">To Know More About Me</a>
+          <a class="btn-primary" href="pages/about.html">To Know More About Me</a>
         </div>
         <div class="about-right" data-reveal>
           <p class="about-lead">I'm a product designer drawn to the space between human needs and digital possibilities.</p>
@@ -179,7 +179,7 @@
     <!-- CTA -->
     <section class="cta">
       <div class="section-inner">
-        <p class="cta-kicker" data-reveal>Have something in mind? <a href="contact.html">View More</a></p>
+        <p class="cta-kicker" data-reveal>Have something in mind? <a href="pages/contact.html">View More</a></p>
         <div class="cta-row" data-reveal>
           <h2 class="cta-title">Let's make something<br>meaningful.</h2>
           <svg class="cta-arrow" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 50 50 14M50 14H24M50 14v26" fill="none" stroke="currentColor" stroke-width="4"/></svg>
@@ -192,16 +192,20 @@
             <span class="code-bar-file">portfolio.ts</span>
             <span class="code-bar-status" data-code-status></span>
           </div>
-          <pre class="code-bar-body"><code data-code><span class="tk-c">// portfolio.ts</span>
+          <pre class="code-bar-body"><code data-code><span class="tk-c">// portfolio.ts — build &amp; ship</span>
+<span class="tk-k">import</span> { <span class="tk-f">research</span>, <span class="tk-f">prototype</span>, <span class="tk-f">refine</span> } <span class="tk-k">from</span> <span class="tk-s">"./craft"</span>;
+
 <span class="tk-k">const</span> <span class="tk-i">idea</span> = <span class="tk-s">"something in mind?"</span>;
 <span class="tk-k">const</span> <span class="tk-i">craft</span> = [<span class="tk-s">"UX"</span>, <span class="tk-s">"UI"</span>, <span class="tk-s">"frontend"</span>, <span class="tk-s">"3D"</span>];
-<span class="tk-k">const</span> <span class="tk-i">meaning</span> = <span class="tk-f">blend</span>(<span class="tk-i">idea</span>, <span class="tk-i">craft</span>);
-<span class="tk-f">ship</span>(<span class="tk-i">meaning</span>);  <span class="tk-c">// ▶ run</span></code></pre>
+
+<span class="tk-k">const</span> <span class="tk-i">meaning</span> = <span class="tk-f">refine</span>(<span class="tk-f">prototype</span>(<span class="tk-f">research</span>(<span class="tk-i">idea</span>), <span class="tk-i">craft</span>));
+<span class="tk-f">ship</span>(<span class="tk-i">meaning</span>);  <span class="tk-c tk-run">// ▶ run</span></code></pre>
         </div>
 
         <div class="cta-links" data-reveal>
           <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
           <a href="downloads/resume.pdf" download>Resume (PDF)</a>
+          <a href="downloads/portfolio.pdf" download>Portfolio (PDF)</a>
         </div>
       </div>
     </section>
@@ -223,7 +227,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=4"></script>
+  <script src="js/main.js?v=5"></script>
   <script src="js/intro.js?v=2"></script>
 </body>
 </html>

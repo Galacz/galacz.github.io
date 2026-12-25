@@ -180,9 +180,28 @@ if (!introActive) {
   const status = bar.querySelector("[data-code-status]");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  const enableRun = () => {
+    const runTok = codeEl.querySelector(".tk-run");
+    if (!runTok) return;
+    runTok.classList.add("is-ready");
+    runTok.setAttribute("role", "button");
+    runTok.setAttribute("tabindex", "0");
+    runTok.title = "Run — download portfolio (PDF)";
+    const go = () => {
+      const a = document.createElement("a");
+      a.href = "downloads/portfolio.pdf";
+      a.download = "";
+      a.click();
+    };
+    runTok.addEventListener("click", go);
+    runTok.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); }
+    });
+  };
+
   const run = () => {
     status.textContent = reduced ? "compiled ✓" : "compiling…";
-    if (reduced) return;
+    if (reduced) { enableRun(); return; }
 
     // Flatten the highlighted markup into a [char, tokenClass] sequence.
     const seq = [];
@@ -196,6 +215,7 @@ if (!introActive) {
     const step = () => {
       if (i >= seq.length) {
         status.textContent = "compiled ✓";
+        enableRun();
         return;
       }
       const [ch, cls] = seq[i++];
