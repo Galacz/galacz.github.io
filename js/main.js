@@ -180,7 +180,64 @@ if (!introActive) {
   const status = bar.querySelector("[data-code-status]");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  const toggle = bar.querySelector("[data-code-toggle]");
+  const body = bar.querySelector(".code-bar-body");
+
+  const animateBody = (collapse) => {
+    if (!body) return;
+    body.getAnimations().forEach((a) => a.cancel());
+    if (reduced) {
+      body.style.height = body.style.paddingTop = body.style.paddingBottom = "";
+      body.style.overflow = "";
+      body.style.display = collapse ? "none" : "";
+      return;
+    }
+    body.style.overflow = "hidden";
+    if (collapse) {
+      const cs = getComputedStyle(body);
+      const startH = body.offsetHeight;
+      const anim = body.animate(
+        [
+          { height: startH + "px", paddingTop: cs.paddingTop, paddingBottom: cs.paddingBottom, opacity: 1 },
+          { height: "0px", paddingTop: "0px", paddingBottom: "0px", opacity: 0 },
+        ],
+        { duration: 300, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+      );
+      anim.onfinish = () => { body.style.display = "none"; body.style.overflow = ""; };
+    } else {
+      body.style.display = "";
+      body.style.height = body.style.paddingTop = body.style.paddingBottom = "";
+      const endH = body.offsetHeight;
+      const cs = getComputedStyle(body);
+      const anim = body.animate(
+        [
+          { height: "0px", paddingTop: "0px", paddingBottom: "0px", opacity: 0 },
+          { height: endH + "px", paddingTop: cs.paddingTop, paddingBottom: cs.paddingBottom, opacity: 1 },
+        ],
+        { duration: 300, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+      );
+      anim.onfinish = () => {
+        body.style.height = body.style.paddingTop = body.style.paddingBottom = "";
+        body.style.overflow = "";
+      };
+    }
+  };
+
+  if (toggle) {
+    toggle.addEventListener("click", () => {
+      if (!toggle.classList.contains("is-ready")) return;
+      const collapse = !bar.classList.contains("is-collapsed");
+      bar.classList.toggle("is-collapsed", collapse);
+      toggle.setAttribute("aria-expanded", String(!collapse));
+      const label = collapse ? "Expand code" : "Collapse code";
+      toggle.setAttribute("aria-label", label);
+      toggle.title = label;
+      animateBody(collapse);
+    });
+  }
+
   const enableRun = () => {
+    if (toggle) toggle.classList.add("is-ready");
     const runTok = codeEl.querySelector(".tk-run");
     if (!runTok) return;
     runTok.classList.add("is-ready");

@@ -759,7 +759,25 @@ a { color: inherit; text-decoration: none; }
 .code-dot { width: 10px; height: 10px; border-radius: 50%; }
 .code-dot:nth-child(1) { background: var(--accent); }
 .code-dot:nth-child(2) { background: #2fe6a7; }
-.code-dot:nth-child(3) { background: var(--muted); }
+
+.code-dot--toggle {
+  padding: 0;
+  border: none;
+  background: #f9c94c;
+  cursor: default;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.code-dot--toggle.is-ready { cursor: pointer; }
+
+.code-dot--toggle.is-ready:hover { transform: scale(1.25); }
+
+.code-dot--toggle:focus-visible {
+  outline: 2px solid #f9c94c;
+  outline-offset: 2px;
+}
+
+.code-bar.is-collapsed .code-dot--toggle { opacity: 0.5; }
 
 .code-bar-file {
   margin-left: 6px;
@@ -792,10 +810,13 @@ a { color: inherit; text-decoration: none; }
 .tk-run.is-ready {
   color: #2fe6a7;
   cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
 }
 
 .tk-run.is-ready:hover,
-.tk-run.is-ready:focus-visible { text-decoration: underline; }
+.tk-run.is-ready:focus-visible { text-decoration-thickness: 2px; }
 
 /* ---------- Work page: selected-work hero + process rail ---------- */
 .work-lede-strong {
