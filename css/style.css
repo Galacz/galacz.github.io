@@ -1347,10 +1347,43 @@ a { color: inherit; text-decoration: none; }
 
 /* --- Form card --- */
 .contact-form-card {
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
   background: #fff;
   border-radius: 16px;
   padding: clamp(26px, 3.4vw, 48px);
   box-shadow: 0 20px 50px rgba(13, 59, 70, 0.08);
+}
+
+/* ---------- Isometric cube trail (decorative, blank areas only) ---------- */
+.cube-layer {
+  --cube: 16px;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* One element per cube: a hexagon clip plus a conic gradient whose three
+   sectors are the top, right and left faces of a 2:1 iso cube. */
+.cube-layer .cube {
+  position: absolute;
+  width: var(--cube);
+  height: var(--cube);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    #bfe3da 0 63.435deg,
+    #5da396 63.435deg 180deg,
+    #8ec9bb 180deg 296.565deg,
+    #bfe3da 296.565deg 360deg
+  );
+  will-change: transform, opacity;
+}
+
+@media (max-width: 600px) {
+  .cube-layer { --cube: 12px; }
 }
 
 .form-title {
@@ -2250,4 +2283,128 @@ a { color: inherit; text-decoration: none; }
 
   .site-footer { padding-top: 28px; padding-bottom: 28px; }
   .footer-inner { flex-direction: column; align-items: flex-start; gap: 14px; }
+}
+
+/* ---------- Replay-the-build show (Work page, opt-in) ---------- */
+.build-trigger {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  background: #fff;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(13, 59, 70, 0.12);
+}
+
+.build-trigger:hover { background: var(--ink); color: #fff; }
+
+body.is-building { overflow: hidden; }
+
+.build-overlay {
+  --wf: #0d99ff;
+  --wf-soft: #bfe0ff;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--bg);
+  overflow: hidden;
+  transition: opacity 0.5s ease;
+}
+
+.build-overlay.is-developing { opacity: 0; }
+
+.build-overlay.is-developing .wf-box {
+  border-color: var(--green);
+  border-style: solid;
+  background-color: rgba(46, 204, 113, 0.14);
+}
+
+.wf-box {
+  position: absolute;
+  border: 1.5px dashed var(--wf);
+  border-radius: 8px;
+  padding: 12px;
+  opacity: 0;
+}
+
+.wf-box.is-on { opacity: 1; }
+
+.wf-box--place {
+  background:
+    linear-gradient(to top right, transparent 49.6%, var(--wf-soft) 49.6% 50.4%, transparent 50.4%),
+    linear-gradient(to bottom right, transparent 49.6%, var(--wf-soft) 49.6% 50.4%, transparent 50.4%);
+}
+
+.wf-bar {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--wf-soft);
+  margin-bottom: 9px;
+}
+
+.bcursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  will-change: transform;
+}
+
+.bcursor svg { display: block; filter: drop-shadow(0 2px 4px rgba(13, 59, 70, 0.25)); }
+
+.bcursor-name {
+  position: absolute;
+  left: 11px;
+  top: 15px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #fff;
+  background: var(--c);
+  white-space: nowrap;
+}
+
+.build-hud {
+  position: absolute;
+  left: 50%;
+  top: 18px;
+  transform: translateX(-50%);
+  width: min(420px, 70vw);
+  text-align: center;
+}
+
+.build-caption {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.build-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: #d8e6ea;
+  overflow: hidden;
+}
+
+.build-progress i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 2px;
+  background: var(--accent);
 }
