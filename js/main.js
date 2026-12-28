@@ -241,14 +241,11 @@ if (!introActive) {
     const runTok = codeEl.querySelector(".tk-run");
     if (!runTok) return;
     runTok.classList.add("is-ready");
-    runTok.setAttribute("role", "button");
+    runTok.setAttribute("role", "link");
     runTok.setAttribute("tabindex", "0");
-    runTok.title = "Run — download portfolio (PDF)";
+    runTok.title = "Run — open the Works page";
     const go = () => {
-      const a = document.createElement("a");
-      a.href = "downloads/portfolio.pdf";
-      a.download = "";
-      a.click();
+      window.location.href = "pages/work.html";
     };
     runTok.addEventListener("click", go);
     runTok.addEventListener("keydown", (e) => {
