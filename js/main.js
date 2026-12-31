@@ -296,8 +296,8 @@ if (!introActive) {
   io.observe(bar);
 })();
 
-// Works timeline: continuous scroll-progress fill along the rail; nodes fill
-// in once the fill tip passes them.
+// Timeline scroll-progress rail (Work and About): continuous fill along the
+// rail; nodes fill in once the fill tip passes them.
 (() => {
   const tl = document.querySelector("[data-tl-progress]");
   if (!tl) return;

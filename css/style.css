@@ -844,6 +844,7 @@ a.tk-run {
   --year-w: 210px;
   --rail-gap: 16px;
   --rail-x: calc(16px + var(--year-w) + var(--rail-gap));
+  --rail-fill-x: calc(var(--rail-x) - 16px); /* ol coords: li sits at -16px */
 }
 
 .timeline--works .tl-item {
@@ -896,10 +897,10 @@ a.tk-run {
 }
 
 /* continuous scroll-progress fill, glued to the rail */
-.timeline--works::after {
+[data-tl-progress]::after {
   content: "";
   position: absolute;
-  left: calc(var(--rail-x, 110px) - 16px); /* ol coords: li sits at -16px */
+  left: var(--rail-fill-x, 110px);
   top: 13px;
   width: 2px;
   height: var(--tl-fill, 0px);
@@ -907,7 +908,7 @@ a.tk-run {
   border-radius: 2px;
 }
 
-.timeline--works .tl-item.is-passed::after {
+[data-tl-progress] .tl-item.is-passed::after {
   background: var(--ink);
   border-color: var(--ink);
 }
@@ -1730,13 +1731,6 @@ a.tk-run {
 }
 
 /* --- Timeline --- */
-.exp-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: clamp(32px, 5vw, 72px);
-  align-items: start;
-}
-
 .timeline {
   list-style: none;
   position: relative;
@@ -1826,71 +1820,13 @@ a.tk-run {
   padding: 5px 13px;
 }
 
-.tl-tag--yellow { background: #f9c94c; color: var(--ink); font-weight: 600; }
-
-.resume-hint {
-  font-size: 12px;
-  line-height: 1.55;
-  color: var(--muted);
-  margin-top: 16px;
-}
-
 /* --- Education --- */
 .about-band {
   background: #dce8ec;
   padding: clamp(40px, 6.5vh, 76px) 0;
 }
 
-.about-band--cont { padding-top: 0; }
-
 .about-band--skills { background: #cfe0e6; }
-
-.edu-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(20px, 3vw, 40px);
-}
-
-.edu-card {
-  background: #e8f1f4;
-  border-radius: 12px;
-  padding: clamp(22px, 2.6vw, 34px);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.edu-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 14px 32px rgba(13, 59, 70, 0.1);
-}
-
-.edu-period {
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 12px;
-}
-
-.edu-title {
-  font-family: var(--font-display);
-  font-size: clamp(20px, 2.2vw, 28px);
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-.edu-org {
-  font-size: 14.5px;
-  font-weight: 600;
-  color: var(--ink-soft);
-  margin-bottom: 12px;
-}
-
-.edu-desc {
-  font-size: 13.5px;
-  line-height: 1.6;
-  color: var(--muted);
-}
 
 /* --- Beyond the screen --- */
 .beyond-sub {
@@ -2025,7 +1961,7 @@ a.tk-run {
 }
 
 /* --- About anchors offset --- */
-#experience, #education, #skills, #beyond { scroll-margin-top: 24px; }
+#education, #skills, #beyond { scroll-margin-top: 24px; }
 
 /* --- About responsive --- */
 @media (max-width: 1100px) {
@@ -2033,9 +1969,7 @@ a.tk-run {
 }
 
 @media (max-width: 900px) {
-  .exp-grid { grid-template-columns: 1fr; }
   .beyond-grid { grid-template-columns: 1fr; }
-  .edu-grid { grid-template-columns: 1fr; }
   .status-strip { grid-template-columns: 1fr; gap: 18px; }
   .philosophy { flex-direction: column; }
 }
@@ -2045,6 +1979,7 @@ a.tk-run {
   .tl-item { grid-template-columns: 70px 1fr; gap: 14px; }
   .tl-item:not(:last-child)::before { left: 82px; }
   .tl-item::after { left: 76px; }
+  [data-tl-progress]::after { left: var(--rail-fill-x, 82px); }
   .timeline--works .tl-item { display: block; padding-left: 16px; }
   .timeline--works .tl-item:not(:last-child)::before,
   .timeline--works .tl-item::after,
